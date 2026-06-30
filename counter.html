@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+
+    <style>
+        body{
+            background-color:pink;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        div{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            flex-direction:column;
+        }
+
+        h1{
+            font-size:60px;
+            color:black;
+        }
+
+        button{
+            font-size:20px;
+            padding:10px;
+            width:200px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div>
+    <h1 id="counter">50</h1>
+    <button id="btn">Click Me</button>
+</div>
+
+<script>
+
+let btn = document.getElementById("btn");
+let counter = document.getElementById("counter");
+
+let count = 50;
+let interval;
+
+btn.addEventListener("click",()=>{
+
+    clearInterval(interval);   
+
+    count = 50;
+    counter.innerHTML = count;
+
+    interval = setInterval(()=>{
+
+        count--;
+
+        counter.innerHTML = count;
+
+        if(count == 0){
+            clearInterval(interval);
+        }
+
+    },600);
+
+});
+
+</script>
+
+</body>
+</html>
